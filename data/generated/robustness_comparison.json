@@ -1,0 +1,4 @@
+{
+  "_deprecated": true,
+  "note": "Superseded by models/robustness.json, produced by scripts/robustness_battery.py. This file was an early, undocumented staging copy and is stale (different random sample) -- do not read from it. It is excluded from the packaged deliverable; kept here only because files cannot be deleted from this build sandbox. Safe to `git rm` locally."
+}

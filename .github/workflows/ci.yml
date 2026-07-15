@@ -1,0 +1,87 @@
+name: CI
+
+# No secrets are used anywhere in this workflow, and no full MNIST training
+# run happens here -- it only lints, type-checks, and runs the fast test
+# suite (tests/test_training.py trains a couple of epochs on a 40-image
+# synthetic array, not the real 60k-image MNIST set). The full training
+# pipeline (scripts/train.py -> evaluate.py -> calibrate.py ->
+# export_model.py) is meant to be run once, locally or in a dedicated job,
+# with its output artifacts committed under models/.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  quality:
+    name: Lint, type-check, and test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Lint (ruff)
+        run: python -m ruff check .
+
+      - name: Format check (black)
+        run: python -m black --check .
+
+      - name: Type-check (mypy)
+        run: python -m mypy src api cli scripts
+
+      - name: Run tests with coverage
+        env:
+          COVERAGE_FILE: /tmp/.coverage
+        run: |
+          python -m pytest tests/ -v \
+            --cov=src --cov=api --cov=cli --cov-report=term-missing \
+            --basetemp=/tmp/pytest_base
+
+      - name: Streamlit app smoke test
+        # A bare `python -c "import app"` doesn't work for a multipage
+        # Streamlit app (st.page_link needs a live ScriptRunContext), so
+        # this starts a real headless server and curls it instead.
+        run: |
+          python -m streamlit run app.py --server.headless true --server.port 8501 &
+          APP_PID=$!
+          sleep 8
+          curl -sf http://localhost:8501/_stcore/health
+          curl -sf -o /dev/null -w "home: %{http_code}\n" http://localhost:8501/
+          curl -sf -o /dev/null -w "Draw_Digit: %{http_code}\n" http://localhost:8501/Draw_Digit
+          kill "$APP_PID"
+
+      - name: API import smoke test (FastAPI)
+        run: python -c "from api.main import app; print('api/main.py imports cleanly')"
+
+      - name: Validate model artifacts
+        run: |
+          python -c "
+          from src.models.registry import load_active_model
+          loaded = load_active_model()
+          print(f'Loaded model version {loaded.metadata.get(\"model_version\")} successfully.')
+          "
+
+      - name: CLI smoke test
+        run: python -m cli.predict --help

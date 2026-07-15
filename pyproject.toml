@@ -1,0 +1,43 @@
+[tool.black]
+line-length = 110
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+exclude = ["models/_checkpoints", ".mypy_cache", ".ruff_cache", ".pytest_cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+    "E501", # line length is enforced by black instead
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+# FastAPI's dependency-injection idiom requires calling File(...)/Query(...)
+# in argument defaults; that's a false positive for B008 here, not a bug.
+"api/main.py" = ["B008"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+follow_imports = "skip"
+warn_unused_ignores = false
+warn_redundant_casts = true
+exclude = ["models/_checkpoints", "build", "dist"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning:distutils",
+]
+
+[tool.coverage.run]
+source = ["src", "api", "cli"]
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+precision = 1
+skip_empty = true

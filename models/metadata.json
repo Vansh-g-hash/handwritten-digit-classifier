@@ -1,0 +1,41 @@
+{
+  "architecture": "small_cnn",
+  "benchmark_environment": "aarch64 / Linux / CPU-only, no GPU acceleration",
+  "best_val_accuracy": 0.9923333525657654,
+  "calibration_method": "temperature_scaling",
+  "calibration_temperature": 0.5516167419302024,
+  "dataset_fingerprint": "mnist-keras-builtin",
+  "epochs_completed": 12,
+  "input_shape": [
+    28,
+    28,
+    1
+  ],
+  "model_checksum_sha256": "e3c938f6f8b17956065a4aac7d90e7fa89a68bfbfe306a4fc9acf031fa425593",
+  "model_size_bytes": 931933,
+  "model_version": "1.0.0",
+  "output_classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "parameter_count": 225034,
+  "platform": "Linux-6.8.0-124-generic-aarch64-with-glibc2.35",
+  "preprocessing_version": "2.0.0",
+  "python_version": "3.10.12",
+  "random_seed": 42,
+  "selection_reason": "Highest test accuracy (99.33%) and highest robustness score (81.7% mean retained accuracy across a 13-transform, 3-severity battery on an 800-image test-set sample; see models/robustness.json) among all four compared architectures, with a simple, well-understood 2-conv-layer design.",
+  "tensorflow_version": "2.17.0",
+  "test_accuracy": 0.9933,
+  "test_macro_f1": 0.993230575873908,
+  "tflite_size_bytes": 904212,
+  "train_seconds_total": 146.46253190300013,
+  "training_date": "2026-07-15"
+}

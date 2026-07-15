@@ -1,0 +1,56 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# --- Legacy files superseded by this rebuild (see docs/PROJECT_AUDIT.md).
+# Kept on disk for the person merging this diff to review and remove via
+# `git rm`, but should not be re-tracked once removed.
+digit_model.h5
+labels.pkl
+
+# --- Test / lint / type-check caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+pytest-cache-files-*/
+
+# --- Training checkpoints (large, regenerable; see scripts/train.py) ---
+models/_checkpoints/
+
+# --- Trained model artifacts ---
+# Uncomment the line below if you don't want to commit the deployed model
+# binary to git (e.g. using Git LFS or re-training in CI/CD instead).
+# models/digitvision.keras
+# models/digitvision.tflite
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Streamlit ---
+.streamlit/secrets.toml
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+.logs/
+*.log
+
+# --- Docker ---
+.dockerignore.bak

@@ -1,39 +1,23 @@
-import tensorflow as tf
-from tensorflow.keras.datasets import mnist
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense
-from tensorflow.keras.utils import to_categorical
-import joblib
+"""DEPRECATED — superseded by the reproducible training pipeline in scripts/train.py.
 
-# Load dataset
-(x_train, y_train), (x_test, y_test) = mnist.load_data()
+This file is the original project's training script, kept only for
+historical reference (see docs/PROJECT_AUDIT.md for a full audit of what
+was wrong with it: no validation split, test-set-as-validation leakage,
+no seeding, no calibration, legacy H5 + pickle artifacts).
 
-# Preprocess data
-x_train = x_train.reshape(-1, 28, 28, 1).astype("float32") / 255.0
-x_test = x_test.reshape(-1, 28, 28, 1).astype("float32") / 255.0
+Do not run this file. Use instead:
 
-y_train = to_categorical(y_train, 10)
-y_test = to_categorical(y_test, 10)
+    python scripts/train.py --architecture small_cnn
+    python scripts/evaluate.py
+    python scripts/calibrate.py --run-name small_cnn
+    python scripts/export_model.py --run-name small_cnn
 
-# Build CNN model
-model = Sequential([
-    Conv2D(32, (3,3), activation='relu', input_shape=(28,28,1)),
-    MaxPooling2D((2,2)),
-    Conv2D(64, (3,3), activation='relu'),
-    MaxPooling2D((2,2)),
-    Flatten(),
-    Dense(128, activation='relu'),
-    Dense(10, activation='softmax')
-])
+This file, ``digit_model.h5``, and ``labels.pkl`` are safe to delete from
+your local checkout (``git rm model.py digit_model.h5 labels.pkl``) once
+you have generated new artifacts under ``models/`` with the commands above.
+"""
 
-model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
-
-# Train model
-model.fit(x_train, y_train, epochs=3, batch_size=128, validation_data=(x_test, y_test))
-
-# Save model
-model.save("digit_model.h5")
-
-# Save label names
-labels = list(range(10))
-joblib.dump(labels, "labels.pkl")
+raise SystemExit(
+    "model.py is deprecated. Run `python scripts/train.py --architecture small_cnn` instead. "
+    "See docs/PROJECT_AUDIT.md for why this script was replaced."
+)

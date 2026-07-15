@@ -1,0 +1,16 @@
+{
+  "architecture": "small_cnn",
+  "calibration_error_after": 0.003160677989323939,
+  "calibration_temperature": 0.5516167419302024,
+  "inappropriate_use": "Bank cheques, legal records, exam sheets, medical records, identity documents, financial transactions, or any security-sensitive handwriting.",
+  "intended_use": "Education and demonstration of CNN-based digit recognition, uncertainty analysis, explainability, and robustness testing on MNIST-style input.",
+  "macro_f1": 0.993230575873908,
+  "model_size_bytes": 931933,
+  "model_version": "1.0.0",
+  "name": "DigitVision Lab",
+  "parameter_count": 225034,
+  "selection_reason": "Highest test accuracy (99.33%) and highest robustness score (81.7% mean retained accuracy across a 13-transform, 3-severity battery on an 800-image test-set sample; see models/robustness.json) among all four compared architectures, with a simple, well-understood 2-conv-layer design.",
+  "single_inference_ms": 28.559895499711274,
+  "test_accuracy": 0.9933,
+  "training_date": "2026-07-15"
+}

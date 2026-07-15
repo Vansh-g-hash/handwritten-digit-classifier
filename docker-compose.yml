@@ -1,0 +1,34 @@
+# Local, self-hosted deployment. Not required for Streamlit Community Cloud
+# (see docs/DEPLOYMENT.md) -- this is for anyone who wants to run the
+# Streamlit app and/or the FastAPI service in containers.
+#
+# Usage:
+#   docker compose up app          # Streamlit UI only, at http://localhost:8501
+#   docker compose up api          # FastAPI service only, at http://localhost:8000
+#   docker compose up               # both
+
+services:
+  app:
+    build: .
+    image: digitvision-lab:latest
+    ports:
+      - "8501:8501"
+    # Uncomment if you've copied .env.example to .env:
+    # env_file:
+    #   - .env
+    volumes:
+      - ./models:/app/models:ro
+    restart: unless-stopped
+
+  api:
+    build: .
+    image: digitvision-lab:latest
+    command: ["python", "-m", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    # Uncomment if you've copied .env.example to .env:
+    # env_file:
+    #   - .env
+    volumes:
+      - ./models:/app/models:ro
+    restart: unless-stopped

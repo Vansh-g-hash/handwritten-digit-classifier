@@ -1,0 +1,1 @@
+"""DigitVision Lab FastAPI service."""
